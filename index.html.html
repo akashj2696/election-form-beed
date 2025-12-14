@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<title>स्थानिक स्वराज्य संस्था – अर्ज फॉर्म</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        /* background-color: #FF9933; */ /* Saffron color */
+        background-image: url('https://i.postimg.cc/CLMwsGj6/789.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        padding: 20px;
+        margin: 0;
+    }
+    .form-container {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 650px;
+        margin: auto;
+        box-shadow: 0px 0px 10px rgba(0,0,0,0.15);
+    }
+    .header-img {
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        display: block;
+    }
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 12px;
+    }
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+    .error {
+        color: #d9534f;
+        font-size: 14px;
+        margin-top: 6px;
+        display: none;
+    }
+    .submit-btn {
+        margin-top: 20px;
+        background: #0059ff;
+        color: white;
+        border: none;
+        padding: 12px;
+        width: 100%;
+        font-size: 18px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+    .submit-btn:disabled {
+        background: #cccccc;
+        cursor: not-allowed;
+    }
+    .pdf-btn {
+        padding: 12px 25px;
+        margin: 10px;
+        background: #28a745;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    
+    /* Custom Modal Styles */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        z-index: 100;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.6);
+        justify-content: center;
+        align-items: center;
+    }
+    .modal-content {
+        background-color: #fff;
+        padding: 25px;
+        border-radius: 10px;
+        text-align: center;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    .modal-title {
+        color: darkred;
+        font-weight: bold;
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+    .modal-message {
+        font-size: 16px;
+        line-height: 1.5;
+        margin-bottom: 20px;
+    }
+    .modal-ok-btn {
+        background-color: #007bff;
+        color: white;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <img src="https://i.postimg.cc/d0NTr1Pc/Z.jpg" class="header-img">
+    <h2>स्थानिक स्वराज्य संस्था निवडणूक अर्ज फॉर्म</h2>
+
+    <form id="electionForm" onsubmit="return false;">
+        <label>कोणत्या निवडणुकीसाठी इच्छुक आहात?</label>
+        <select id="electionType" onchange="updateDropdown()" required>
+            <option value="">निवडा</option>
+            <option value="zp">जिल्हा परिषद</option>
+            <option value="ps">पंचायत समिती</option>
+        </select>
+        <div id="errElection" class="error">कृपया निवड करा.</div>
+
+        <label id="subLabel" style="display:none;"></label>
+        <select id="subOption" style="display:none;"><option value="">निवडा</option></select>
+        <div id="errSubOption" class="error">कृपया एक पर्याय निवडा.</div>
+
+        <label>संपूर्ण नाव:</label>
+        <input type="text" id="fullName" required>
+        <div id="errName" class="error">कृपया संपूर्ण नाव भरा.</div>
+
+        <label>जन्मदिनांक:</label>
+        <input type="date" id="dob" onchange="calculateAge()" required>
+        <div id="errDob" class="error">कृपया जन्मदिनांक भरा.</div>
+
+        <label>वय:</label>
+        <input type="number" id="age" readonly>
+
+        <label>पत्रव्यवहाराचा पत्ता:</label>
+        <input type="text" id="address" required>
+        <div id="errAddress" class="error">कृपया पत्ता भरा.</div>
+
+        <label>मोबाईल क्रमांक:</label>
+        <input id="mobile" type="tel" maxlength="10" placeholder="उदा. 98XXXXXXXX" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,10)" required>
+        <div id="errMobile" class="error">कृपया 10 अंकी मोबाईल नंबर भरा.</div>
+
+        <label>शैक्षणिक पात्रता:</label>
+        <input type="text" id="education">
+        <label>व्यवसाय:</label>
+        <input type="text" id="occupation">
+        <label>धर्म:</label>
+        <select id="religion">
+            <option value="">धर्म निवडा</option>
+            <option value="Hindu">हिंदू</option>
+            <option value="Islam">इस्लाम</option>
+            <option value="Christian">ख्रिश्चन</option>
+            <option value="Sikh">शीख</option>
+            <option value="Buddhist">बौद्ध</option>
+            <option value="Jain">जैन</option>
+            <option value="Parsi">पारशी</option>
+            <option value="Jewish">ज्यू</option>
+            <option value="Other">इतर</option>
+        </select>
+        <label>जात:</label>
+        <input type="text" id="caste">
+        <button type="button" id="submitBtn" class="submit-btn" onclick="submitForm()">Submit</button>
+    </form>
+</div>
+
+<!-- Custom Alert Modal -->
+<div id="customAlert" class="modal-overlay">
+    <div class="modal-content">
+        <h3 class="modal-title">महत्त्वाची सूचना</h3>
+        <p class="modal-message" id="modalMessageText"></p>
+        <button class="modal-ok-btn" onclick="openDownloadModal()">OK</button>
+    </div>
+</div>
+
+<!-- Download Modal -->
+<div id="downloadModal" class="modal-overlay">
+    <div class="modal-content">
+        <h3>अर्ज डाउनलोड करा</h3>
+        <p>खालील बटणावर दाबून अर्ज डाउनलोड करा.</p>
+        <div>
+            <button id="zpPdfButton" class="pdf-btn" onclick="downloadPDF('ZP.pdf')">जिल्हा परिषद अर्ज PDF</button>
+            <button id="psPdfButton" class="pdf-btn" onclick="downloadPDF('PS.pdf')">पंचायत समिती अर्ज PDF</button>
+        </div>
+        <button class="modal-ok-btn" onclick="closeDownloadModal()">बंद करा</button>
+    </div>
+</div>
+
+<!-- Duplicate Entry Alert Modal -->
+<div id="duplicateAlertModal" class="modal-overlay">
+    <div class="modal-content">
+        <h3 class="modal-title">अर्ज आधीच सबमिट झाला आहे</h3>
+        <p class="modal-message" id="duplicateMessageText"></p>
+        <button class="modal-ok-btn" onclick="closeDuplicateAlert()">OK</button>
+    </div>
+</div>
+
+
+<script>
+function calculateAge() {
+    const dob = document.getElementById("dob").value;
+    if (!dob) return;
+    const birth = new Date(dob);
+    const today = new Date();
+    let age = today.getFullYear() - birth.getFullYear();
+    const m = today.getMonth() - birth.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+    document.getElementById("age").value = age;
+}
+
+function updateDropdown() {
+    const type = document.getElementById("electionType").value;
+    const label = document.getElementById("subLabel");
+    const select = document.getElementById("subOption");
+    select.innerHTML = '<option value="">निवडा</option>';
+
+    if (type === "zp") {
+        label.style.display = "block"; select.style.display = "block";
+        label.innerText = "जिल्हा परिषद गट निवडा";
+        ["नवगण राजुरी","लिंबागणेश","चौसाळा","नाळवंडी","पाली","नेकनूर","बहिरवाडी","पिंपळनेर"].forEach(v=>{ const o=document.createElement("option"); o.value=v; o.innerText=v; select.appendChild(o); });
+    } else if (type === "ps") {
+        label.style.display = "block"; select.style.display = "block";
+        label.innerText = "पंचायत समिती गण निवडा";
+        ["नवगण राजुरी","कामखेडा","लिंबागणेश","चराठा","चौसाळा","बोरखेड","नाळवंडी","ढेकणमोहा","पाली","येलंबघाट","नेकनूर","मांजरसुंभा","बहिरवाडी","घोडका राजुरी","पिंपळनेर","ताडसोन्ना"].forEach(v=>{ const o=document.createElement("option"); o.value=v; o.innerText=v; select.appendChild(o); });
+    } else {
+        label.style.display = "none"; select.style.display = "none";
+    }
+}
+
+function openDownloadModal() {
+    document.getElementById('customAlert').style.display = 'none';
+    const election = document.getElementById("electionType").value;
+    document.getElementById('downloadModal').style.display = 'flex';
+    document.getElementById('zpPdfButton').style.display = (election === 'zp') ? 'inline-block' : 'none';
+    document.getElementById('psPdfButton').style.display = (election === 'ps') ? 'inline-block' : 'none';
+    document.getElementById('electionForm').reset(); // Reset the form after success
+}
+
+function closeDownloadModal() {
+    document.getElementById('downloadModal').style.display = 'none';
+}
+
+function closeDuplicateAlert() {
+    document.getElementById('duplicateAlertModal').style.display = 'none';
+}
+
+function submitForm() {
+    let isValid = true;
+    const form = document.getElementById('electionForm');
+    const submitButton = document.getElementById('submitBtn');
+    
+    const election = document.getElementById("electionType").value;
+    const subOption = document.getElementById("subOption").value;
+    const name = document.getElementById("fullName").value.trim();
+    const dob = document.getElementById("dob").value;
+    const addr = document.getElementById("address").value.trim();
+    const mob = document.getElementById("mobile").value;
+
+    // --- Validation Section ---
+    if (!election) { document.getElementById("errElection").style.display = "block"; isValid = false; } 
+    else {
+        document.getElementById("errElection").style.display = "none";
+        if (!subOption) { document.getElementById("errSubOption").style.display = "block"; isValid = false; } 
+        else { document.getElementById("errSubOption").style.display = "none"; }
+    }
+    if (!name) { document.getElementById("errName").style.display = "block"; isValid = false; } else { document.getElementById("errName").style.display = "none"; }
+    if (!dob) { document.getElementById("errDob").style.display = "block"; isValid = false; } else { document.getElementById("errDob").style.display = "none"; }
+    if (!addr) { document.getElementById("errAddress").style.display = "block"; isValid = false; } else { document.getElementById("errAddress").style.display = "none"; }
+    if (mob.length !== 10) { document.getElementById("errMobile").style.display = "block"; isValid = false; } else { document.getElementById("errMobile").style.display = "none"; }
+
+    // --- Uniqueness Check ---
+    if (isValid) {
+        let submittedForms = JSON.parse(localStorage.getItem('submittedForms')) || {};
+        if (submittedForms[mob]) {
+            const existingName = submittedForms[mob];
+            document.getElementById('duplicateMessageText').innerText = `या मोबाईल नंबरवरून (${mob}) '${existingName}' यांचा अर्ज आधीच सबमिट करण्यात आला आहे.`;
+            document.getElementById('duplicateAlertModal').style.display = 'flex';
+            isValid = false;
+        }
+    }
+    
+    // --- Final Action (if still valid) ---
+    if (isValid) {
+        submitButton.disabled = true;
+        submitButton.innerText = 'सबमिट होत आहे...';
+
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwEZ59Y-N07FUJO800F-zf6sxrIm9GowWU7_dZFW22laULfhV2HF4SernSOidbDC2QZ/exec';
+        const formData = new FormData(form);
+        
+        // Append additional data not automatically picked up by new FormData(form) if needed
+        formData.append('electionType', election);
+        formData.append('subOption', subOption);
+        formData.append('fullName', name);
+        formData.append('dob', dob);
+        formData.append('age', document.getElementById('age').value);
+        formData.append('address', addr);
+        formData.append('mobile', mob);
+        formData.append('education', document.getElementById('education').value);
+        formData.append('occupation', document.getElementById('occupation').value);
+        formData.append('religion', document.getElementById('religion').value);
+        formData.append('caste', document.getElementById('caste').value);
+
+
+        fetch(scriptURL, { method: 'POST', body: formData})
+            .then(response => response.json())
+            .then(data => {
+                if (data.result === 'success') {
+                    // Save to local storage after successful submission
+                    let submittedForms = JSON.parse(localStorage.getItem('submittedForms')) || {};
+                    submittedForms[mob] = name;
+                    localStorage.setItem('submittedForms', JSON.stringify(submittedForms));
+
+                    let electionName = election === "zp" ? "जिल्हा परिषद" : "पंचायत समिती";
+                    document.getElementById('modalMessageText').innerText = `तुमचा अर्ज यशस्वीरित्या सबमिट झाला आहे. कृपया ${electionName} निवडणूक लढवायची आहे त्या निवडणुकीच्या नावावर दाबून फॉर्म डाऊनलोड करा आणि तो शिवसेना जिल्हाप्रमुख अनिल दादा जगताप यांच्या संपर्क कार्यालयामध्ये जमा करावा.`;
+                    document.getElementById('customAlert').style.display = 'flex';
+                } else {
+                    alert('तुमचा अर्ज सबमिट करताना काहीतरी चूक झाली. कृपया पुन्हा प्रयत्न करा.');
+                }
+            })
+            .catch(error => {
+                console.error('Error!', error.message);
+                alert('एक त्रुटी आली. कृपया नंतर प्रयत्न करा.');
+            })
+            .finally(() => {
+                submitButton.disabled = false;
+                submitButton.innerText = 'Submit';
+            });
+    }
+}
+
+function downloadPDF(pdf) {
+    const a = document.createElement("a");
+    a.href = pdf;
+    a.download = pdf;
+    a.click();
+}
+</script>
+
+</body>
+</html>
